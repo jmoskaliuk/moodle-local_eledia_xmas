@@ -26,6 +26,27 @@ require_once(__DIR__ . '/../../config.php');
 require_login();
 require_capability('moodle/site:config', context_system::instance());
 $action = optional_param('action', '', PARAM_ALPHA);
+$settingsurl = new moodle_url('/admin/settings.php', ['section' => 'local_eledia_xmas']);
+if ($action === 'start' && !data_submitted()) {
+    // The settings page links here; starting the preview itself needs the POST button below.
+    $PAGE->set_url(new moodle_url('/local/eledia_xmas/preview.php', ['action' => 'start']));
+    $PAGE->set_context(context_system::instance());
+    $PAGE->set_pagelayout('admin');
+    $PAGE->set_title(get_string('preview', 'local_eledia_xmas'));
+    echo $OUTPUT->header();
+    echo $OUTPUT->confirm(
+        get_string('preview_desc', 'local_eledia_xmas'),
+        new single_button(
+            new moodle_url('/local/eledia_xmas/preview.php', ['action' => 'start']),
+            get_string('preview', 'local_eledia_xmas'),
+            'post',
+            single_button::BUTTON_PRIMARY
+        ),
+        $settingsurl
+    );
+    echo $OUTPUT->footer();
+    die();
+}
 // Session changes are accepted only from a submitted POST form; a plain GET just returns to the settings.
 if (($action === 'start' || $action === 'stop') && data_submitted()) {
     require_sesskey();
@@ -35,4 +56,4 @@ if (($action === 'start' || $action === 'stop') && data_submitted()) {
     }
     unset($SESSION->local_eledia_xmas_preview);
 }
-redirect(new moodle_url('/admin/settings.php', ['section' => 'local_eledia_xmas']));
+redirect($settingsurl);

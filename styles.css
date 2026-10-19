@@ -22,11 +22,11 @@
     width: 28rem;
     max-width: calc(100vw - 2rem);
     padding: 1.25rem;
-    border: 1px solid #adc5d4;
-    border-radius: 1rem;
-    background: #fff;
-    color: #243746;
-    box-shadow: 0 8px 30px #183e3430;
+    border: 1px solid var(--lh-border, #dbe7ee);
+    border-radius: var(--lh-radius-lg, 16px);
+    background: var(--lh-bg-white, #fff);
+    color: var(--lh-text, #1f2937);
+    box-shadow: var(--lh-shadow-hover, 0 4px 16px rgba(60, 64, 67, .18));
     text-align: center;
     pointer-events: none;
 }
@@ -35,11 +35,11 @@
 }
 .local-eledia-xmas-controls-preview {
     padding: .75rem;
-    border: 1px solid #dce5de;
-    border-radius: .75rem;
-    background: #fff;
-    color: #294738;
-    box-shadow: 0 4px 20px #183e3420;
+    border: 1px solid var(--lh-border, #dbe7ee);
+    border-radius: var(--lh-radius, 12px);
+    background: var(--lh-bg-white, #fff);
+    color: var(--lh-text, #1f2937);
+    box-shadow: var(--lh-shadow-hover, 0 4px 16px rgba(60, 64, 67, .18));
 }
 /* Compact personal action, styled like the LernHive course card actions (secondary circle). */
 .local-eledia-xmas-toggle {
@@ -148,16 +148,21 @@
     height: 44px;
     border: 0;
     background: transparent;
-    color: #35657d;
+    color: var(--lh-primary, #194866);
     font-size: 2rem;
     cursor: pointer;
-    text-shadow: 0 2px 6px #fff;
+    text-shadow: 0 2px 6px var(--lh-bg-white, #fff);
+}
+.local-eledia-xmas-treasure:focus-visible {
+    border-radius: 50%;
+    outline: 2px solid var(--lh-accent, #f98012);
+    outline-offset: 2px;
 }
 .local-eledia-xmas-treasure[data-discovery="bauble"] {
     font-size: 2rem;
 }
 .local-eledia-xmas-treasure[data-discovery="snowball"] {
-    color: #427a9a;
+    color: var(--lh-text-secondary, #5f6b77);
 }
 .local-eledia-xmas-surprise {
     position: fixed;
@@ -167,11 +172,11 @@
     width: 22rem;
     max-width: calc(100vw - 2rem);
     padding: 1.25rem;
-    background: #fffdf8;
-    color: #344a3b;
-    border: 1px solid #dfd7be;
-    border-radius: 1rem;
-    box-shadow: 0 8px 30px #183e3430;
+    background: var(--lh-bg-white, #fff);
+    color: var(--lh-text, #1f2937);
+    border: 1px solid var(--lh-border, #dbe7ee);
+    border-radius: var(--lh-radius-lg, 16px);
+    box-shadow: var(--lh-shadow-hover, 0 4px 16px rgba(60, 64, 67, .18));
 }
 .local-eledia-xmas-character {
     display: block;
@@ -201,10 +206,10 @@
     bottom: 4.5rem;
     max-width: 24rem;
     padding: .8rem 1rem;
-    border-radius: .75rem;
-    background: #fff;
-    color: #1b4963;
-    box-shadow: 0 3px 16px #183e3430;
+    border-radius: var(--lh-radius, 12px);
+    background: var(--lh-bg-white, #fff);
+    color: var(--lh-primary, #194866);
+    box-shadow: var(--lh-shadow-hover, 0 4px 16px rgba(60, 64, 67, .18));
     pointer-events: none;
 }
 
