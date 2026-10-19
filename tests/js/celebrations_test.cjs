@@ -1,5 +1,7 @@
 // Regression tests for browser-local reward detection and audio opt-in.
 // Run with: node --test tests/js/celebrations_test.cjs
+// @copyright 2026 eLeDia GmbH
+// @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

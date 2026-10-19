@@ -1,114 +1,124 @@
 # eLeDia | Xmas
 
-Moodle-Plugin, Beta 0.4.2, für Moodle 4.5 bis 5.2 (PHP 8.1+).
+Seasonal snow, hidden winter greetings and short completion celebrations on Moodle overview pages,
+switched on automatically for a yearly period.
+
+Local plugin `local_eledia_xmas`, release 0.4.3 (beta). Requires Moodle 4.5 or later and PHP 8.1 or later.
+See [Compatibility](#compatibility) for the tested versions.
+
+## What it does
+
+eLeDia | Xmas adds a calm seasonal touch to Moodle during a period the administrator sets, for example
+from early December until after New Year. It decorates the site home, the dashboard, "My courses" and,
+optionally, course pages. Activity, quiz, login and administration pages and editing mode are never
+decorated.
+
+- **Snowfall that turns into a snowstorm.** Light snowfall on the decorated pages. After a while without
+  input the snowfall gets heavier and snow settles at the bottom of the window, on course images, the
+  Boost Union course banner, course cards without an image and activity icons. Any mouse, keyboard,
+  scroll or touch input clears the view in under a second and is never intercepted.
+- **Snowed-in hint.** When the page is almost covered, a readable hint appears above the snow. It takes
+  no focus and disappears with the next input.
+- **Three hidden winter greetings.** During a break, three snowflakes appear at the lower edge of course
+  images. Behind them Santa, a reindeer and a snowman wait with a short greeting, read aloud only when
+  the user chooses "Play greeting".
+- **Celebrations.** Completed activities, passed quizzes and completed courses are celebrated with a
+  short message and, if wanted, a quiet jingle. Each success is celebrated once per season. No grades are
+  stored, and hidden grades are never revealed.
+- **Personal switches.** A snowflake switch turns the snow on or off, a music-note switch turns the
+  jingles on or off. Sound is off by default; switching it on is silent.
+- **Respectful by default.** Reduced motion is honoured, hidden browser tabs pause the effect, and the
+  plugin is disabled after installation.
+- **Administrator preview.** "Preview eLeDia | Xmas" starts a preview that applies only to the administrator's
+  own session for at most one hour, also outside the period and while the plugin is disabled.
+
+Deliberately not included: advent calendars, automatic messages and decoration in the Moodle app.
 
 ## Installation
 
-ZIP über Website-Administration → Plugins → Plugin installieren hochladen.
-Alternativ den Ordner `eledia_xmas` nach `local/` kopieren; ab Moodle 5.1 unter `public/local/`.
-Danach Moodle-Upgrade ausführen und Caches leeren. Bei Updates immer auch den Sprach- und JavaScript-Cache leeren.
+1. Upload the ZIP under Site administration → Plugins → Install plugins, or copy the folder
+   `eledia_xmas` to `local/` (Moodle 4.5) or `public/local/` (Moodle 5.1 and later).
+2. Run the Moodle upgrade and purge all caches. After an update, also purge the language and JavaScript
+   caches.
 
-Einstellungen: Website-Administration → Plugins → Lokale Plugins → eLeDia | Xmas.
-Das Plugin ist anfangs deaktiviert. Die Admin-Vorschau funktioniert unabhängig von Aktivierung und Zeitraum.
+No further steps are needed. The plugin creates no database tables and needs no external service.
 
-## Funktionen
+## Configuration
 
-- Canvas-Schneefall, der nach Inaktivität zum Schneesturm wird.
-- Lokale Ablagerung, unterschiedlich hohe Schneeberge und seitliches Abrutschen.
-- Schnee wächst von der unteren Bildkante nach oben: auf Kurskacheln und dem Boost-Union-Kursbanner.
-  Ungleichmäßige Hügel bleiben innerhalb des Bildes (höchstens 24 % der Bildhöhe bzw. 56 Pixel).
-- Schneemützen auf bildlosen Kurskacheln und Aktivitätsicons (bis 27 bzw. 17 Pixel).
-- Eingaben räumen die Sicht in 900 ms frei und werden nicht abgefangen.
-- Jährlicher Zeitraum in der Website-Zeitzone, auch über den Jahreswechsel; inklusive Start-/Endtag.
-- Startseite, Dashboard und Meine Kurse; Kursübersichten optional. Keine Effekte auf Aktivitäts-, Prüfungs-, Login- oder Administrationsseiten und im Bearbeitungsmodus.
-- Vollständiges Zuschneien optional. Standardmäßig niedrige Schneeberge.
-- Bei nahezu vollständiger Bedeckung erscheint ein gut lesbarer Hilfehinweis über dem Schnee.
-  Drei Texte wechseln pro Schneepause; Mausbewegung, Berührung oder Tastatureingabe blenden den Hinweis
-  sofort aus und räumen die Seite frei. Der Hinweis nimmt keinen Fokus und fängt keine Eingaben ab.
-- Persönlicher Ein-/Ausschalter im Browserspeicher, keine Datenbanktabellen und keine externen Dienste.
-- Reduzierte Bewegung wird berücksichtigt; manuelles Einschalten bleibt möglich. Unsichtbare Tabs pausieren.
-- Die Easter Eggs liegen an festen Stellen am unteren Rand von Kursbildern oder dem Kursbanner und scrollen mit.
-  Ohne passende Bildfläche bleiben sie verborgen; eigene Themes können `data-xmas-ledge` als Ablage anbieten.
-- Drei optionale Entdeckungen während der Winterpause: Schneeflocken mit Weihnachtsmann, Rentier und Schneemann.
-- Grüße als Text; freiwilliges Anhören als lokale MP3 oder mit einer lokalen Browser-/Gerätestimme, keine automatische Sprachausgabe.
-- Englisch, Deutsch formell (Sie, Sprachpaket `de`) und Deutsch Du (Sprachpaket `de_du`).
+Site administration → Plugins → Local plugins → eLeDia | Xmas:
 
-## Vorschau und Gimmicks
+- **Enable eLeDia | Xmas** – off after installation.
+- **Limit to the Christmas season** with start and end (day and month, repeated every year, start and end
+  day included, site time zone; also across New Year).
+- **Decorated pages** – site home, dashboard, "My courses" (default) and course pages (optional).
+- **Start accumulating after**, **Snowfall intensity**, **Snow contrast** (subtle or pronounced), **Snow on tiles
+  and activity icons**, **Allow the window to snow over completely** and **Hidden Christmas surprises**.
 
-In den Plugin-Einstellungen „eLeDia | Xmas ausprobieren“ wählen. Die Vorschau startet auf der echten Startseite
-und gilt nur für den Administrator in der aktuellen Sitzung (maximal eine Stunde). Über die Vorschauleiste
-zum Dashboard, zu „Meine Kurse“ oder anschließend in einen echten Kurs wechseln. Prüfungs- und Bearbeitungsseiten
-bleiben ausgeschlossen. „Vorschau beenden“ kehrt zu den Einstellungen zurück.
-Schnellmodus aktivieren, Winterpause testen und den Mauszeiger ruhig halten.
+Choose "Preview eLeDia | Xmas" to see everything before enabling it. The preview starts after a short
+confirmation; "Fast mode" and "Test winter break" let you see the build-up within seconds.
 
-„Schneekontrast“ bietet **Dezent** (Standard) und **Deutlich** mit blaugrauer Unterkante, feiner Kontur und
-stärkerem Kontaktschatten für helle Hintergründe. Die Einstellung wirkt auch auf die Schneeberge am Fensterrand.
+## Sound and greetings
 
-Die drei Schneeflocken erscheinen nach 3, 6 und 9 Sekunden Winterpause im Schnellmodus,
-sonst nach 12, 24 und 36 Sekunden. Sie bleiben anschließend anklickbar. Escape oder „Überraschung schließen“ beendet den Gruß.
+Jingles and greetings are MP3 files shipped with the plugin and served by Moodle; no external service is
+contacted at runtime. The recordings were produced once with ElevenLabs. Greetings are recorded in
+English, formal German and informal German; `audio/transcripts.json` binds each recording to the exact
+text of its language string. If a site changes a greeting through language customisation, or uses
+another language, the browser's local device voice reads the text instead. Missing jingles are replaced by
+locally generated bell tones.
 
-## Theme-Unterstützung
+Browsers only play sound after the user has clicked or pressed a key on the page. Until then a
+celebration is shown without sound.
 
-Die Erkennung verwendet `.dashboard-card`, `.coursebox` und `.activityiconcontainer` aus Boost-basierten Oberflächen.
-Eigene Themes können `data-xmas-image` für Schnee innerhalb eines Bildbereichs, `data-xmas-ledge` an geeigneten Elementen sowie zusätzlich `data-xmas-icon` an Icons setzen.
-Asynchron geladene Kacheln werden erkannt. Geometrie folgt Scrollen und Layoutänderungen.
-Beliebige Custom-Themes benötigen einen visuellen Kompatibilitätstest. Das Moodle-App-Frontend wird nicht dekoriert.
+## Privacy
 
-## Entwicklung
+The plugin stores no personal data in Moodle and sends no data to external services; its privacy
+provider is a null provider. The browser's local storage holds, per site and user, the snow and sound
+choices and identifiers of activities, courses and discoveries that have already been celebrated, but no
+grades. Entries of earlier seasons are removed automatically. Users can remove all of their entries
+from the current browser under Preferences → "eLeDia | Xmas data in this browser". On a shared browser
+profile, other people using the same profile could read these entries with the developer tools.
 
-`amd/src/` enthält die Quellmodule, `amd/build/` die mit Moodles Grunt-Toolchain erzeugten auslieferbaren Module.
-Build aus dem Moodle-Root: `grunt amd --root=public/local/eledia_xmas` (bei 4.5 ohne `public/`).
-Dazu die Node-Version aus Moodles `.nvmrc` verwenden. Die installierbare ZIP enthält keine Node-Abhängigkeiten.
-PHPUnit deckt Jahreswechsel, Zeitzonen, Schaltjahre, Konfigurationsgrenzen, Seitenausschlüsse und Vorschau-Berechtigung ab.
+## Theme support
 
-## Grenzen dieser Beta
+Snow areas are detected through `.dashboard-card`, `.coursebox`, `.activityiconcontainer` and course
+images in Boost-based themes. Other themes can mark areas with `data-xmas-image` (snow inside an image
+area), `data-xmas-ledge` (snow on top of an element) and `data-xmas-icon` (snow cap on an icon). Tiles
+loaded later are detected, and the geometry follows scrolling and layout changes. Custom themes need a
+visual check.
 
-Keine automatischen Weihnachtsnachrichten, Adventskalender oder echte physikalische Schneesimulation.
-Schneemengen sind für den visuellen Effekt verstärkt, maximal 1.600 Flocken und 150 Oberflächen.
-Browserpräferenzen werden nach Website und angemeldetem Nutzer getrennt, nicht im Moodle-Nutzerprofil gespeichert.
+## Compatibility
 
-Lizenz: GNU GPL v3 oder neuer. © 2026 eLeDia GmbH.
+Tested on Moodle 4.5, 5.0, 5.1, 5.2 and 5.3 with PHP 8.3 and PostgreSQL (PHPUnit and the
+`moodle-plugin-ci` checks phpcs, phpdoc, validate, savepoints and mustache). The plugin creates no
+database tables and only reads core tables through Moodle's database API; it has not yet been tested
+on MySQL or MariaDB.
 
-## Kleine Winterbelohnungen
+The Moodle app is not decorated. Boost-based themes are supported; other themes need a visual check
+(see [Theme support](#theme-support)).
 
-Alle Fundstücke erscheinen als Schneeflocken. Mit der Maus hüpfen sie genau einmal; Touch,
-Tastaturfokus und reduzierte Bewegung umgehen die Bewegung. Die Figuren bleiben als Überraschung erhalten.
+## Languages
 
-Der Noten-Schalter aktiviert kurze, leise Jingles. MP3-Dateien liegen im Plugin und werden von Moodle ausgeliefert;
-ElevenLabs wird nur bei der Produktion verwendet, nie beim Lernen. Fehlende oder nicht ladbare Jingles
-werden durch lokal erzeugte Glockentöne ersetzt.
-Moodles bestätigtes `manualCompletionToggled`-Ereignis feiert erledigte Aktivitäten.
-Neue sichtbare Quiz-Bestehenszustände werden beim erneuten Besuch der Kursübersicht erkannt,
-wenn zuvor dort ein noch nicht bestandenes Quiz erfasst wurde. Keine Feier während eines Versuchs,
-bei versteckten Bewertungen, ohne Bestehensgrenze oder für bereits beim ersten Besuch bestandene Quizze.
-Verzögerte Bewertungen werden beim nächsten Kursbesuch berücksichtigt.
+English strings ship with the plugin. Translations are provided through Moodle's translation system
+(AMOS). The repository also contains formal German (`de`) and informal German (`de_du`), which a site
+can install by copying the plugin from the repository.
 
-Browserlokale Kennungen pro Nutzer und Saison verhindern Wiederholungen; es werden keine
-Noten gespeichert. Nach Löschen des Browserspeichers können Aktivitäten erneut gefeiert werden.
-Ton ist anfangs aus. Browser benötigen nach Seitenwechsel einen Nutzerklick zur Audiofreigabe;
-ohne Freigabe bleibt der Erfolgsgruß visuell. Das Einschalten über den Noten-Schalter gibt den Ton frei, spielt aber nichts ab.
+## Development
 
-## Zeitraum und Sprache
+`amd/src/` holds the source modules, `amd/build/` the modules built with Moodle's Grunt toolchain
+(`grunt amd --root=public/local/eledia_xmas` from the Moodle root; use the Node version from Moodle's
+`.nvmrc`). PHPUnit covers the season across New Year, time zones, leap years, configuration bounds,
+excluded pages, preview permissions, completion and quiz states, recordings and the settings page.
+Browser logic: `node --test tests/js/celebrations_test.cjs`.
 
-Beginn und Ende stehen jeweils in einer Zeile mit Tag und ausgeschriebenem, übersetztem Monat.
-Die Auswahl wiederholt sich jährlich und benötigt keine Jahreszahl. Ungültige Kombinationen werden beim
-Speichern abgewiesen; der 29. Februar gilt in anderen Jahren am Monatsende. Bestehende Einstellungen bleiben erhalten.
-Alle UI-Texte kommen aus den Sprachdateien. `lang/de` verwendet die Sie-Form, `lang/de_du` überschreibt die
-Texte mit direkter Anrede in der Du-Form; alle übrigen Texte erbt `de_du` von `de`. Für die Du-Form muss auf der
-Website das Moodle-Sprachpaket „Deutsch - Du“ installiert sein.
+## Limitations
 
-## Weitere Belohnungen und Aufnahmen
+- No advent calendar, no automatic messages, no physical snow simulation; snow amounts are exaggerated
+  for the visual effect (at most 1,600 flakes and 150 surfaces).
+- Snow and sound choices are kept per browser, not in the Moodle user profile.
+- The Moodle app is not decorated.
 
-- Der erste Klick auf jede entdeckte Figur kann einen Jingle auslösen.
-- Automatische Aktivitätsabschlüsse und Kursabschlüsse werden beim nächsten Besuch der Kursübersicht erkannt,
-  wenn zuvor ein offener Zustand erfasst wurde. Bereits beim ersten Besuch abgeschlossene Inhalte bleiben still.
-- Es zählen nur sichtbare Aktivitäten für aktiv eingeschriebene Nutzer. Versteckte Bewertungen lösen keine
-  Aktivitätsfeier aus; ein fehlgeschlagener Abschluss wird nicht als Erfolg gefeiert.
-- Gleichzeitig erkannte Erfolge erhalten nur eine Meldung: Kursabschluss vor bestandenem Test vor Aktivität.
-  Jingles haben mindestens fünf Sekunden Abstand. Die Tonfreigabe gilt auch für diese Anlässe.
-- Die Figuren-Grüße sind auf Klick als MP3 verfügbar: Englisch, Deutsch (Sie) und Deutsch (Du). Individuell angepasste
-  Texte verwenden eine verfügbare lokale Gerätestimme. `audio/transcripts.json` bindet jede Aufnahme an ihren
-  exakten Text. Bei Änderungen an der Sprachdatei muss die Aufnahme neu erzeugt werden.
-- Ein-/Ausschalten, versteckte Tabs und Schließen eines Grußes beenden die jeweilige Wiedergabe.
+## Support and licence
 
-Browserlogik prüfen: `node --test tests/js/celebrations_test.cjs`.
+Issues: https://github.com/jmoskaliuk/moodle-local_eledia_xmas/issues
+
+GNU GPL v3 or later. © 2026 eLeDia GmbH.

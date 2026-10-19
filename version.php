@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_eledia_xmas';
-$plugin->version = 2026101900;
+$plugin->version = 2026101901;
 $plugin->requires = 2024100700;
 $plugin->maturity = MATURITY_BETA;
-$plugin->release = '0.4.2';
-$plugin->supported = [405, 502];
+$plugin->release = '0.4.3';
+$plugin->supported = [405, 503];

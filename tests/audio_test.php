@@ -33,8 +33,13 @@ final class audio_test extends \advanced_testcase {
         $transcripts = json_decode(file_get_contents($root . '/audio/transcripts.json'), true);
         $this->assertNotEmpty($transcripts);
         foreach ($transcripts as $language => $recordings) {
+            // A release package may ship English strings only; other languages then come from AMOS.
+            $langfile = $root . '/lang/' . $language . '/local_eledia_xmas.php';
+            if (!is_file($langfile)) {
+                continue;
+            }
             $string = [];
-            include($root . '/lang/' . $language . '/local_eledia_xmas.php');
+            include($langfile);
             foreach ($recordings as $key => $text) {
                 $this->assertArrayHasKey($key, $greetings, "$language/$key");
                 $this->assertFileExists($root . '/audio/' . $language . '/' . $key . '.mp3');

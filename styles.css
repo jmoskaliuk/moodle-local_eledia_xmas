@@ -1,3 +1,11 @@
+/**
+ * eLeDia | Xmas styles: snow overlay, controls, greetings and preview bar.
+ *
+ * @package    local_eledia_xmas
+ * @copyright  2026 eLeDia GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 .local-eledia-xmas canvas {
     position: fixed;
     inset: 0;
@@ -6,9 +14,10 @@
     pointer-events: none;
     z-index: 1035;
 }
+/* Bottom start corner: Moodle's footer help and communication buttons occupy the bottom end corner. */
 .local-eledia-xmas-controls {
     position: fixed;
-    right: 1rem;
+    inset-inline-start: 1rem;
     bottom: 1rem;
     z-index: 1036;
     max-width: 28rem;
@@ -96,7 +105,7 @@
 .local-eledia-xmas-toggle::after {
     content: attr(data-tooltip);
     position: absolute;
-    right: 0;
+    inset-inline-start: 0;
     bottom: calc(100% + .5rem);
     width: max-content;
     max-width: calc(100vw - 3rem);
@@ -202,7 +211,7 @@
 
 .local-eledia-xmas-celebration {
     position: fixed;
-    right: 1rem;
+    inset-inline-start: 1rem;
     bottom: 4.5rem;
     max-width: 24rem;
     padding: .8rem 1rem;
@@ -233,6 +242,14 @@
     flex-wrap: wrap;
     align-items: center;
     gap: .5rem;
+}
+
+/* Boost docks the course index (285px) from the lg breakpoint on; keep the controls next to it. */
+@media (min-width: 992px) {
+    body.drawer-open-index .local-eledia-xmas-controls,
+    body.drawer-open-index .local-eledia-xmas-celebration {
+        inset-inline-start: calc(285px + 1rem);
+    }
 }
 
 /* Keep the panels inside narrow viewports: each breakpoint is the panel width plus its 1rem margins. */
